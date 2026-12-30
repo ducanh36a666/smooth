@@ -579,7 +579,7 @@ impl Page {
         let p = px(at, k);
         if (p.w, p.h) != (self.size.w, self.size.h) {
             self.size = p;
-            glass.pin(&self.root, p.w, p.h)?;
+            glass.pin_content(&self.root, p.w, p.h)?;
             glass.pin(&self.above, p.w, p.h)?;
             // These are as large as the page.
             for f in [self.hover.take(), self.ring.take(), self.focus.take()].into_iter().flatten() {
@@ -1280,7 +1280,7 @@ impl Surface {
                     f.go(at, 12.0 * cx.scale, None, Duration::ZERO)?;
                     next.root.Children()?.InsertAtTop(&f.visual)?;
                     next.size = px(r, cx.scale);
-                    self.glass.pin(&next.root, next.size.w, next.size.h)?;
+                    self.glass.pin_content(&next.root, next.size.w, next.size.h)?;
                     self.glass.pin(&next.above, next.size.w, next.size.h)?;
                     next.ring = Some(f);
                 }
