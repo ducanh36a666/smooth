@@ -401,6 +401,14 @@ impl Glass {
         let parts: [Visual; 4] = [self.shadow.cast()?, self.backdrop.cast()?, self.tint.cast()?, self.rim.cast()?];
         parts.iter().try_for_each(|v| fade(v, None, if on { 0.0 } else { 1.0 }, time, Duration::ZERO))
     }
+    pub fn is_bare(&self) -> bool {
+        self.bare.get()
+    }
+    /// Show or hide the live backdrop visual directly (used on Win10 so bare islands under `band`
+    /// do not sample a second host backdrop).
+    pub fn set_backdrop_visible(&self, on: bool) -> Result<()> {
+        self.backdrop.SetIsVisible(on)
+    }
     /// It ends where windows begin, so it throws no shadow on them.
     pub fn flat(&self) -> Result<()> {
         self.shadow.SetIsVisible(false)
